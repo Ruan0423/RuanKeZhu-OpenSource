@@ -1,0 +1,35 @@
+{
+	"name": "@honghu/utils",	"private": true,
+
+	"version": "1.0.0",
+	"description": "如安课助工具包",
+	"main": "./lib/index.js",
+	"types": "./lib/index.d.ts",
+	"scripts": {},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Ruan0423/RuanKeZhu-OpenSource.git"
+	},
+	"keywords": [
+		"honghu",
+		"script",
+		"playwright",
+		"puppeteer",
+		"electron",
+		"vue",
+		"ant-design-vue",
+		"typescript"
+	],
+	"author": "Ruan0423",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/Ruan0423/RuanKeZhu-OpenSource/issues"
+	},
+	"homepage": "https://github.com/Ruan0423/RuanKeZhu-OpenSource#readme",
+	"devDependencies": {
+		"@types/node-fetch": "^2.6.2"
+	},
+	"dependencies": {
+		"node-fetch": "^2.6.7"
+	}
+}

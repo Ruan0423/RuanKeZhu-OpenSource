@@ -1,0 +1,20 @@
+{
+  "name": "@honghu-desktop/common",
+  "private": true,
+  "version": "0.0.1",
+  "description": "如安课助桌面端公共包",
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "scripts": {
+    "tsc": "tsc",
+    "build": "tsc"
+  },
+  "keywords": [
+    "typescript"
+  ],
+  "author": "Ruan0423",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^0.25.0"
+  }
+}
