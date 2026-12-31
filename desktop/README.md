@@ -32,10 +32,11 @@ pnpm build:ext
 ```bash
 cd honghueasystudy_desktop
 pnpm install --frozen-lockfile
+pnpm --filter @honghu-desktop/remote build
 pnpm dev
 ```
 
-开发脚本会将扩展同步到应用资源目录。只调试界面可运行 `pnpm dev:web`。完整打包可回到 `desktop/` 执行 `pnpm build:desktop`。Linux x64 打包还需准备 `honghueasystudy_desktop/bin/ocr/linux-x64/ocr.zip`。
+上面的构建命令会生成手机远程控制台。开发脚本会将扩展同步到应用资源目录。启动后可按[手机配对步骤](../README.md#手机远控)连接。只调试界面可运行 `pnpm dev:web`。完整打包可回到 `desktop/` 执行 `pnpm build:desktop`。Linux x64 打包还需准备 `honghueasystudy_desktop/bin/ocr/linux-x64/ocr.zip`。
 
 ## 首次启动
 

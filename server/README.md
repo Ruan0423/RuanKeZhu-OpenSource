@@ -31,6 +31,63 @@ fi
 
 在服务前配置 HTTPS 反向代理，保留请求的 `Authorization` 头。两个客户端都使用 HTTPS 地址。关闭代理对请求体、认证头和查询参数的记录。请勿将端口直接暴露到公网。
 
+## 让挂载服务常驻
+
+以下示例适用于使用 systemd 的 Linux 主机。先按上文生成 `.env` 并验证服务，再用 Ctrl+C 停止前台进程。使用普通用户，在仓库的 `server/` 目录执行。示例直接使用当前目录和已有数据库，请保留这个目录。
+
+```bash
+(
+  set -eu
+  test -s .env
+  chmod 600 .env
+  go build -o bin/ruankezhu-server ./cmd/server
+  mkdir -p "$HOME/.config/systemd/user"
+  unit="$HOME/.config/systemd/user/ruankezhu.service"
+  if [ -e "$unit" ]; then
+    echo "服务文件已存在，请检查原配置。"
+    exit 1
+  fi
+  cat > "$unit" <<EOF
+[Unit]
+Description=RuanKeZhu personal mount service
+
+[Service]
+WorkingDirectory=$PWD
+EnvironmentFile=$PWD/.env
+ExecStart="$PWD/bin/ruankezhu-server"
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target
+EOF
+  systemctl --user daemon-reload
+  systemctl --user enable --now ruankezhu.service
+  systemctl --user status ruankezhu.service --no-pager
+)
+```
+
+如需注销 SSH 后继续运行并在主机重启后自动启动，请由管理员执行 `sudo loginctl enable-linger "$(whoami)"`（在部署用户的终端运行）。改动 `.env` 后用 `systemctl --user restart ruankezhu.service` 重启。再次检查本地 `/healthz`，确认服务可用后再连接客户端。
+
+### 用域名连接手机
+
+例如，你已安装 Caddy，并将自己的域名解析到这台服务器。确认 80 和 443 端口由 Caddy 使用，将下面的站点加入现有 Caddyfile，替换示例域名。请保留原有站点配置。
+
+```caddyfile
+mount.example.com {
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+使用默认配置路径的主机可执行以下命令。
+
+```bash
+sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy
+```
+
+在手机浏览器打开 `https://mount.example.com/healthz`，确认返回成功后，在安卓端「挂载配置」填写 `https://mount.example.com` 和自己的访问令牌。地址末尾不加 `/healthz` 或 `/v1/mount`。如遇 401，先核对令牌是否与当前服务一致。请勿把令牌放到浏览器地址栏。
+
 ## 接口
 
 除健康检查外，每次请求均需携带 `Authorization: Bearer <MOUNT_TOKEN>`。POST 请求使用 JSON。平台字段 `platform` 可填 `wzj` 或 `dfy`，`accountId` 为对应平台的账号标识。
