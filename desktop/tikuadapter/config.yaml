@@ -1,0 +1,9 @@
+limit:
+  enable: false
+  duration: 3
+  requests: 1
+mysql: ""
+database:
+  path: "/var/lib/tikuadapter/tiku.db"
+api: []
+recordEmptyAnswer: false

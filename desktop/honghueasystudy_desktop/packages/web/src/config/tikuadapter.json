@@ -1,0 +1,21 @@
+[
+  {
+    "name": "TikuAdapter 本地题库",
+    "homepage": "https://github.com/DokiDoki1103/tikuAdapter",
+    "url": "http://127.0.0.1:8060/adapter-service/search?use=local",
+    "method": "post",
+    "type": "GM_xmlhttpRequest",
+    "contentType": "json",
+    "headers": { "Content-Type": "application/json" },
+    "data": {
+      "question": "${title}",
+      "options": {
+        "handler": "return env => String(env.options || '').split(/\\r?\\n/).map(s => s.trim()).filter(Boolean)"
+      },
+      "type": {
+        "handler": "return env => ({single: 0, multiple: 1, completion: 2, judgement: 3})[env.type]"
+      }
+    },
+    "handler": "return res => { const a = res && res.answer; if (!a) return []; const rows = Array.isArray(a.allAnswer) ? a.allAnswer.filter(Array.isArray).map(row => row.join('#')).filter(Boolean) : []; if (!rows.length && a.answerText) rows.push(a.answerText); return rows.map(text => [res.question, text]); }"
+  }
+]

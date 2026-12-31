@@ -1,3 +1,4 @@
+import { testLocalTiku } from './tikuadapter';
 import { ipcMain, app, dialog, BrowserWindow, desktopCapturer, safeStorage, shell } from 'electron';
 import { Logger } from '../logger';
 import { autoLaunch, setAutoLaunch } from './auto.launch';
@@ -141,6 +142,7 @@ async function unzipResource(input: string, output: string) {
 
 /** 需远程共享的方法 */
 const methods = {
+	testLocalTiku,
 	autoLaunch,
 	/** 设置面板：开机自启开关（落盘并立即应用） */
 	setAutoLaunch,

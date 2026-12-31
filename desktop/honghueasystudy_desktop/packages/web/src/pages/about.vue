@@ -16,13 +16,13 @@
 					<span class="doc-kicker">ABOUT RUANKEZHU</span>
 					<h1 class="doc-title">让技术退到幕后，<br /><span>让学习回到专注。</span></h1>
 					<p class="doc-lead">
-						如安课助是一套面向高校网课场景的学习辅助工具，由 Ruan0423 开发，仅供个人使用。
+						如安课助是一套面向高校网课场景的学习辅助工具，由 Ruan0423 在多个开源项目的基础上开发和维护。
 						它把分散的学习平台、课程任务与答题配置整理到同一条工作流里，减少机械点击，把时间留给理解与思考。
 					</p>
 					<div class="doc-badges">
-						<span><i></i>私有版本</span>
+						<span><i></i>开源版本</span>
 						<span><i></i>浏览器扩展 + 桌面端</span>
-						<span><i></i>八大学习平台</span>
+						<span><i></i>多平台课程管理</span>
 					</div>
 				</div>
 
@@ -49,7 +49,7 @@
 				<div><strong>7</strong><span>主流学习平台</span></div>
 				<div><strong>2</strong><span>使用形态</span></div>
 				<div><strong>4</strong><span>类常见题型</span></div>
-				<div><strong>私有</strong><span>仅供个人使用</span></div>
+				<div><strong>MIT</strong><span>桌面端许可</span></div>
 			</div>
 
 			<!-- 反馈入口放在页面上部：从首页/工具菜单跳过来不用滚到最底部才看到 -->
@@ -343,7 +343,7 @@
 						<div>
 							<span>04</span>
 							<p>
-								<strong>私有定制。</strong> 本项目为私有定制版本，不对外分发源码。
+								<strong>开源许可。</strong> 桌面端采用 MIT 许可。项目来源及各端许可见仓库首页。
 							</p>
 						</div>
 					</div>

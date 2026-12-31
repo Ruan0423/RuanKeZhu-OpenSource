@@ -320,18 +320,18 @@
 					<div class="config-steps">
 						<article class="config-step">
 							<span>STEP 01</span>
-							<strong>打开全局设置</strong>
-							<p>在悬浮面板中进入「通用 → 全局设置」，找到「题库配置」。</p>
+							<strong>打开「题库与 AI」</strong>
+							<p>在桌面端左侧选择「题库与 AI」。单独使用扩展时，进入「通用 → 全局设置」。</p>
 						</article>
 						<article class="config-step">
 							<span>STEP 02</span>
 							<strong>填写答案来源</strong>
-							<p>选择默认题库、TikuAdapter，或启用 AI 答题。</p>
+							<p>已部署 TikuAdapter 时，点击「测试本地连接」和「添加本地题库」，再点「保存题库」。</p>
 						</article>
 						<article class="config-step">
 							<span>STEP 03</span>
 							<strong>回到题目页面</strong>
-							<p>进入章节测试、作业或考试页面，等待题目识别与答案匹配。</p>
+							<p>重启课程浏览器，在「在线搜题」中输入一条已收录的题目核对结果。</p>
 						</article>
 					</div>
 
@@ -341,15 +341,14 @@
 							<h3>TikuAdapter 与自定义题库</h3>
 							<p>
 								题库配置支持导入多个答案源，也可衔接
-								TikuAdapter。答案会先查缓存，再按启用的题库依次搜索；面板可查看题目搜索结果。建议启用的题库数量不要过多，以免拖慢答题速度。
+								TikuAdapter。多个启用的题库可能同时收到请求，可在面板查看各自返回的结果。建议启用的题库数量不要过多，以免拖慢答题速度。
 							</p>
 						</div>
 						<div class="answer-mode">
 							<span class="answer-mode__badge answer-mode__badge--ai">AI 模式</span>
 							<h3>兼容 OpenAI 接口的大模型</h3>
 							<p>
-								在「AI 答题配置」中填写 API 地址、API Key 与模型名称，然后点击「启用 AI
-								答题」。启用后会替代题库作为答案来源，适合题库未收录的题目。
+								在「AI 配置」中填写 API 地址、API Key 与模型名称。测试连接后保存，重启课程浏览器。启用 AI 时，题目可能同时发给模型服务商。
 							</p>
 						</div>
 					</div>

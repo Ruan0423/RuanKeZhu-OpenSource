@@ -2,12 +2,19 @@
 	<div class="ac-wrap">
 		<!-- 题库配置 -->
 		<a-card title="题库配置">
-			<div class="ac-tip">
-				题库以 JSON 数组形式提供，支持多个题库（按顺序尝试）。留空表示不使用题库，仅靠 AI 答题。
-				<br />
-				AI 答题的调用配置（接口 / Key / 提示词）由下方「AI 配置」维护，不在此处显示。
+			<div class="ac-preset">
+				<div>
+					<strong>TikuAdapter 本地题库</strong>
+					<div class="ac-extra">127.0.0.1:8060 · 仅查询本地库，可通过 SSH 连接个人服务器</div>
+				</div>
+				<a-space wrap>
+					<a-button type="outline" @click="addLocalTiku">添加本地题库</a-button>
+					<a-button :loading="testingLocal" @click="checkLocalTiku">测试本地连接</a-button>
+				</a-space>
 			</div>
-
+			<div class="ac-tip">
+				可同时配置多个题库。添加后请保存并重启课程浏览器。配置中的 handler 会执行代码，请仅使用可信来源。
+			</div>
 			<a-form layout="vertical">
 				<a-form-item label="题库配置（JSON）">
 					<a-textarea
@@ -68,7 +75,7 @@
 						allow-clear
 					/>
 					<template #extra>
-						<span class="ac-extra">仅保存在本机 config.json（AES-GCM 加密），不会上传到任何服务器</span>
+						<span class="ac-extra">测试和答题时会向配置的 AI 接口发送密钥，请确认地址可信</span>
 					</template>
 				</a-form-item>
 
@@ -77,7 +84,7 @@
 					<template #extra>
 						<span class="ac-extra">
 							仅 DeepSeek 官方接口（api.deepseek.com）生效：模型判断题目需要查证时先联网检索再作答。
-							搜索由官方服务端完成、不计费，但每题会多等几秒。
+							搜索由模型服务商完成，可能增加响应时间。
 						</span>
 					</template>
 				</a-form-item>
@@ -107,6 +114,8 @@
 import { computed, onMounted, reactive, ref } from 'vue';
 import { Message } from '@arco-design/web-vue';
 import { store } from '../store';
+import { remote } from '../utils/remote';
+import localTiku from '../config/tikuadapter.json';
 
 /** 桌面端统一配置的扁平键（与扩展 chrome.storage 里的键完全一致） */
 const KEYS = {
@@ -167,7 +176,7 @@ onMounted(() => {
 /** 题库数量提示（解析失败时给出原因，不阻断输入） */
 const wrappersHint = computed(() => {
 	const text = form.wrappersText.trim();
-	if (!text) return '留空表示不使用题库（仅靠 AI 答题）';
+	if (!text) return '尚未添加题库，可单独配置 AI';
 	try {
 		const parsed = JSON.parse(text);
 		if (!Array.isArray(parsed)) return '格式不对：最外层必须是数组';
@@ -213,6 +222,38 @@ function saveAll(from: string) {
 
 	/** store.render 有深度 watch，改完会自动加密落盘 */
 	Message.success(`${from}已保存（题库与 AI 已同步），重启浏览器后生效`);
+}
+
+function addLocalTiku() {
+	const wrappers = parseWrappers();
+	if (!wrappers) return;
+	const preset = localTiku[0];
+	if (wrappers.some((item) => item?.name === preset.name || item?.url === preset.url)) {
+		Message.info('已有同名题库或相同地址，已保留原配置');
+		return;
+	}
+	form.wrappersText = JSON.stringify([...wrappers, preset], null, 4);
+	Message.success('本地题库已加入列表，请点击「保存题库」');
+}
+
+const testingLocal = ref(false);
+
+async function checkLocalTiku() {
+	testingLocal.value = true;
+	try {
+		const result = await remote.methods.call('testLocalTiku');
+		if (result === 'connected') {
+			Message.success('本地检索接口连接成功。题目能否命中取决于题库内容。');
+		} else if (result === 'invalid') {
+			Message.error('本机 8060 端口响应格式不符，请检查 TikuAdapter 版本');
+		} else {
+			Message.error('本地题库未响应，请检查 8060 端口的服务或 SSH 转发');
+		}
+	} catch {
+		Message.error('无法调用本地连接测试，请重启桌面端');
+	} finally {
+		testingLocal.value = false;
+	}
 }
 
 function clearWrappers() {
@@ -265,6 +306,19 @@ async function testConnection() {
 </script>
 
 <style scoped lang="less">
+.ac-preset {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 12px;
+	background: var(--color-fill-1);
+	border-radius: 8px;
+	padding: 16px;
+	margin-bottom: 12px;
+	line-height: 1.8;
+}
+
 .ac-card {
 	margin-top: 16px;
 }

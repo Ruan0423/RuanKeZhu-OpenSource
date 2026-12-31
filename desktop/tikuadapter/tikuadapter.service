@@ -1,0 +1,24 @@
+[Unit]
+Description=TikuAdapter local question bank
+After=network.target
+
+[Service]
+Type=simple
+User=tiku
+Group=tiku
+WorkingDirectory=/etc/tikuadapter
+ExecStart=/opt/tikuadapter/tikuAdapter
+Restart=on-failure
+RestartSec=3
+StateDirectory=tikuadapter
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+IPAddressDeny=any
+IPAddressAllow=localhost
+
+[Install]
+WantedBy=multi-user.target
