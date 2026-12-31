@@ -164,13 +164,13 @@ console.log('\n[蓝牙] Eddystone');
 	// 结尾 .com 换成压缩码 0x07，省 3 字节
 	check('URL 结尾 .com 被压缩', url.sections[0] && url.sections[0].hex.endsWith('07'), url.sections[0]?.hex);
 
-	// 面板默认值就是项目主页，29 字节，未超过 31 字节上限
+	// 面板默认示例地址，28 字节，未超过 31 字节上限
 	const official = previewAdvert(
-		baseConfig({ template: 'eddystone-url', url: 'https://github.com/Ruan0423/RuanKeZhu-OpenSource' }),
+		baseConfig({ template: 'eddystone-url', url: 'https://example.org/ruankezhu' }),
 		WINDOWS
 	);
 	check('默认 URL 压进 31 字节', official.errors.length === 0, official.errors.join('; '));
-	check('默认 URL 总长 29 字节', official.totalBytes === 29, String(official.totalBytes));
+	check('默认 URL 总长 28 字节', official.totalBytes === 28, String(official.totalBytes));
 	check('默认 URL 无后缀可压缩', official.sections[0] && official.sections[0].hex.endsWith('75'), official.sections[0]?.hex);
 
 	const badUrl = previewAdvert(baseConfig({ template: 'eddystone-url', url: 'ftp://example.com' }), WINDOWS);

@@ -40,7 +40,7 @@ export function createDefaultBleConfig(overrides?: Partial<BleAdvertConfig>): Bl
 		txPower: -59,
 		namespace: '00112233445566778899',
 		instance: '001122334455',
-		url: 'https://github.com/Ruan0423/RuanKeZhu-OpenSource',
+		url: 'https://example.org/ruankezhu',
 		altId: '0000000000000000000000000000000000000001',
 		altRefRssi: -59,
 		altMfgId: '1801',
